@@ -28,4 +28,22 @@ teste_z
 z_critico <- qnorm(0.95)
 z_critico
 # ===============================================================
+# Item (c)
+
+# Teste F para igualdade de variâncias (bilateral)
+teste_f <- var.test(
+  x = gasto_centro,
+  y = gasto_heliopolis,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+teste_f
+
+f_critico_inf <- qf(0.025, df1 = 19, df2 = 17)  # cerca inferior (2,5%)
+f_critico_sup <- qf(0.975, df1 = 19, df2 = 17)  # cerca superior (97,5%)
+
+f_critico_inf
+f_critico_sup
+
+
 
