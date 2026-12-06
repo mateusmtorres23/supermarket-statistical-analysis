@@ -93,3 +93,35 @@ ratio of variances
 - **Valores críticos:** $F_{inf} = 0{,}3896$ (`qf(0.025, 19, 17)`) e $F_{sup} = 2{,}6331$ (`qf(0.975, 19, 17)`)
 - **Valor-p:** $0{,}8405$
 - **Conclusão:** Como $F_{obs} = 0{,}9121$ está contido no intervalo de não rejeição $[0{,}3896;\ 2{,}6331]$ e $\text{valor-p} = 0{,}8405 > \alpha = 0{,}05$, **não se rejeita** $H_0$ ao nível de significância de 5%. Não há evidência estatística de diferença entre as variâncias populacionais dos gastos das duas lojas; portanto, assume-se igualdade de variâncias (`var.equal = TRUE`) para o Teste t do item seguinte.
+
+------------------------------------------------------------------------
+
+## Item (d): Teste t para Duas Médias ($\sigma$ desconhecidos, variâncias iguais)
+
+### Saída do Console R
+
+``` text
+> teste_t
+
+    Two Sample t-test
+
+data:  gasto_centro and gasto_heliopolis
+t = 2.7531, df = 36, p-value = 0.004596
+alternative hypothesis: true difference in means is greater than 0
+95 percent confidence interval:
+ 10.54551      Inf
+sample estimates:
+mean of x mean of y 
+ 151.4780  124.2122 
+
+> t_critico
+[1] 1.688298
+```
+
+### Elementos do Teste ($\alpha = 0{,}05$, $gl = 36$, `var.equal = TRUE`)
+
+- **Hipóteses:** $H_0: \mu_1 \le \mu_2$ contra $H_1: \mu_1 > \mu_2$ (teste unilateral à direita), onde $\mu_1$ é o gasto médio populacional na loja Centro e $\mu_2$ na loja Heliópolis.
+- **Estatística observada:** $t_{obs} = 2{,}7531$
+- **Valor crítico:** $t_{crítico} = 1{,}6883$ (`qt(0.95, df = 36)`)
+- **Valor-p:** $0{,}004596$
+- **Conclusão:** Como $t_{obs} = 2{,}7531 > t_{crítico} = 1{,}6883$ e $\text{valor-p} = 0{,}004596 < \alpha = 0{,}05$, **rejeita-se** $H_0$ ao nível de significância de 5%. Mesmo sem assumir os desvios padrão históricos, há evidência estatística suficiente de que o gasto médio por compra na loja Centro é superior ao da loja Heliópolis (com 95% de confiança, a diferença média é de pelo menos R\$ 10,55 a favor do Centro), corroborando o resultado do Teste Z.

@@ -44,6 +44,18 @@ f_critico_sup <- qf(0.975, df1 = 19, df2 = 17)  # cerca superior (97,5%)
 
 f_critico_inf
 f_critico_sup
+# ===============================================================
+# Item (d)
+teste_t <- t.test(
+  x = gasto_centro,
+  y = gasto_heliopolis,
+  alternative = "greater",
+  var.equal = TRUE,
+  conf.level = 0.95
+)
+teste_t
 
-
+# Valor crítico da distribuição t 
+t_critico <- qt(0.95, df = 36)
+t_critico
 
