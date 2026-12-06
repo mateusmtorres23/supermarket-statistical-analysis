@@ -58,4 +58,6 @@ teste_t
 # Valor crítico da distribuição t 
 t_critico <- qt(0.95, df = 36)
 t_critico
-
+# ===============================================================
+# Item (e)
+# Esse item é apenas discursivo e se encontra em saidas/01_etapa1.md
