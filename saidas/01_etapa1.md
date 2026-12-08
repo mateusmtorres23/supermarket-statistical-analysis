@@ -1,4 +1,4 @@
-# Etapa 1 — Valor Gasto por Compra
+# Etapa 1 - Valor Gasto por Compra
 
 ------------------------------------------------------------------------
 
@@ -133,7 +133,7 @@ mean of x mean of y
 ### Síntese Comparativa ($\alpha = 0{,}05$, $H_1: \mu_1 > \mu_2$)
 
 | Critério | Item (b) — Teste Z ($\sigma$ conhecidos) | Item (d) — Teste t (variância combinada, $gl = 36$) |
-|:---|:---|:---|
+|:-----------------------|:-----------------------|:-----------------------|
 | **Estatística observada** | $Z_{obs} = 2{,}7104$ | $t_{obs} = 2{,}7531$ |
 | **Valor crítico** | $Z_{crítico} = 1{,}6449$ | $t_{crítico} = 1{,}6883$ |
 | **Valor-p** | $0{,}00336$ | $0{,}004596$ |
