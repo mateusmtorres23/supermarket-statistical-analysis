@@ -42,4 +42,17 @@ teste_t_tempo
 
 t_critico <- qt(0.975, df = teste_t_tempo$parameter)
 t_critico
+# ===============================================================
+# Item (d)
+s1_sq <- var(tempo_centro); n1 <- length(tempo_centro)
+s2_sq <- var(tempo_heliopolis); n2 <- length(tempo_heliopolis)
 
+nu <- (s1_sq / n1 + s2_sq / n2)^2 / (
+  (s1_sq / n1)^2 / (n1 - 1) + (s2_sq / n2)^2 / (n2 - 1)
+)
+nu
+floor(nu)
+
+t_crit_exato <- qt(0.975, df = nu)
+t_crit_inteiro <- qt(0.975, df = floor(nu))
+t_crit_exato; t_crit_inteiro
