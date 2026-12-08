@@ -28,3 +28,18 @@ f_inf <- qf(0.025, df1 = 14, df2 = 15)
 f_sup <- qf(0.975, df1 = 14, df2 = 15)
 f_inf; f_sup
 
+dev.off()
+# ===============================================================
+# Item (c)
+teste_t_tempo <- t.test(
+  x = tempo_centro,
+  y = tempo_heliopolis,
+  var.equal = FALSE,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+teste_t_tempo
+
+t_critico <- qt(0.975, df = teste_t_tempo$parameter)
+t_critico
+
