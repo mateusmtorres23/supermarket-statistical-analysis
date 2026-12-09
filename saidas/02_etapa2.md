@@ -22,7 +22,7 @@
 ### Resumo Numérico (em minutos)
 
 | Loja | n | Mín. | $Q_1$ | Mediana | Média | $Q_3$ | Máx. | $IQR$ | Desvio Padrão ($s$) | Variância ($s^2$) |
-|:------|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|:-----:|
+|:---|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|:--:|
 | Centro | 15 | 4,40 | 6,80 | 7,60 | 7,46 | 8,35 | 9,20 | 1,55 | 1,26 | 1,58 |
 | Heliópolis | 16 | 3,90 | 6,48 | 9,75 | 9,33 | 12,45 | 14,10 | 5,98 | 3,14 | 9,89 |
 
@@ -126,7 +126,7 @@ Como a expressão combina variâncias amostrais contínuas em uma razão algébr
 ### Comparação dos Valores Críticos ($\alpha = 0{,}05$, bilateral)
 
 | Critério | Graus de liberdade ($gl$) | Valor crítico ($\pm t_{crit}$) | Decisão frente a $\|t_{obs}\| = 2{,}2004$ |
-|:-----------------|:----------------:|:----------------:|:----------------:|
+|:---|:--:|:--:|:--:|
 | $\nu$ exato (R / Welch) | $19{,}9191$ | $\pm 2{,}0865$ | Rejeita $H_0$ |
 | Parte inteira ($\lfloor \nu \rfloor$, tabela) | $19$ | $\pm 2{,}0930$ | Rejeita $H_0$ |
 
