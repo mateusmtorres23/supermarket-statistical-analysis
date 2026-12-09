@@ -132,8 +132,8 @@ mean of x mean of y
 
 ### Síntese Comparativa ($\alpha = 0{,}05$, $H_1: \mu_1 > \mu_2$)
 
-| Critério | Item (b) — Teste Z ($\sigma$ conhecidos) | Item (d) — Teste t (variância combinada, $gl = 36$) |
-|:-----------------------|:-----------------------|:-----------------------|
+| Critério | Item (b) - Teste Z ($\sigma$ conhecidos) | Item (d) - Teste t (variância combinada, $gl = 36$) |
+|:---|:---|:---|
 | **Estatística observada** | $Z_{obs} = 2{,}7104$ | $t_{obs} = 2{,}7531$ |
 | **Valor crítico** | $Z_{crítico} = 1{,}6449$ | $t_{crítico} = 1{,}6883$ |
 | **Valor-p** | $0{,}00336$ | $0{,}004596$ |
@@ -142,6 +142,6 @@ mean of x mean of y
 
 ### Análise do Impacto
 
-- **Consistência da conclusão:** Ambos os testes levam à mesma decisão estatística — **rejeitar** $H_0$ ao nível de significância de 5%, confirmando evidência suficiente de que o gasto médio na loja Centro é superior ao da loja Heliópolis.
+- **Consistência da conclusão:** Ambos os testes levam à mesma decisão estatística - **rejeitar** $H_0$ ao nível de significância de 5%, confirmando evidência suficiente de que o gasto médio na loja Centro é superior ao da loja Heliópolis.
 - **Efeito de desconhecer** $\sigma$ (incerteza adicional): No Teste Z, as variâncias populacionais são assumidas como conhecidas a partir de registros históricos ($\sigma_1 = 32$ e $\sigma_2 = 30$). No Teste t, essas variâncias precisam ser estimadas a partir das amostras por meio da variância combinada (validada pelo Teste F do item c). Essa estimação introduz incerteza extra, refletida nas caudas mais pesadas da distribuição $t$ de Student ($gl = 36$).
 - **Consequência prática nos números:** Mesmo com $t_{obs} = 2{,}7531$ ligeiramente acima de $Z_{obs} = 2{,}7104$ (já que a variabilidade amostral combinada ficou levemente abaixo dos valores históricos), o Teste t mostrou-se mais conservador: exigiu um valor crítico maior ($1{,}6883$ vs. $1{,}6449$), produziu um valor-p um pouco maior ($0{,}004596$ vs. $0{,}00336$) e um limite inferior de intervalo de confiança ligeiramente mais baixo (R\$ 10,55 vs. R\$ 10,72). Na prática, isso reforça a robustez do resultado, pois a superioridade do ticket médio do Centro se sustenta mesmo sem depender dos parâmetros históricos.
