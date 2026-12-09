@@ -1,0 +1,178 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{graphicx}
+\setlength{\textwidth}{16.2cm}
+\setlength{\oddsidemargin}{-0.14cm}
+\setlength{\textheight}{24.3cm}
+\setlength{\topmargin}{-1.35cm}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\renewcommand{\arraystretch}{1.18}
+\graphicspath{{../graficos/}{graficos/}}
+\newcommand{\etapa}[2]{\section*{Etapa #1 - #2}}
+\newcommand{\itemguia}[2]{\par\medskip\textbf{(#1) #2}\par\nobreak}
+\newcommand{\grafico}[3]{%
+  \begin{center}
+    \includegraphics[width=#1]{#2}\par
+    {\small #3}
+  \end{center}}
+
+\begin{document}
+\begin{center}
+  \textbf{Universidade de Pernambuco - Campus Garanhuns}\\
+  Estatística 2 (SOF0027G) \quad $\cdot$ \quad Prof. Dr. Lucas Silva do Amaral\\[9pt]
+  {\LARGE\bfseries Análise estatística da Rede Serra Verde}\\[5pt]
+  João Pedro Severo e Mateus Montalvão
+\end{center}
+
+A rede fictícia Serra Verde coletou dados em outubro de 2026 nas lojas Centro e Heliópolis, em Garanhuns, para orientar o planejamento do primeiro semestre de 2027. As análises foram executadas em R com os dados de \texttt{dados\_estudo\_caso.R}. Os testes adotam nível de significância de 5\%.
+
+\etapa{1}{Valor gasto por compra}
+\itemguia{a}{Medidas descritivas}
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Loja & Compras & Média (R\$) & Mediana (R\$) & Desvio padrão (R\$)\\
+\hline
+Centro & 20 & 151,48 & 155,70 & 29,81\\
+Heliópolis & 18 & 124,21 & 131,30 & 31,22\\
+\hline
+\end{tabular}
+\end{center}
+O gasto médio amostral no Centro superou o de Heliópolis em R\$~27,27. Os desvios padrão foram semelhantes.
+
+Para os testes de médias, $\mu_C$ e $\mu_H$ representam os gastos médios populacionais no Centro e em Heliópolis. Para o teste de variâncias, $\sigma_C^2$ e $\sigma_H^2$ representam as respectivas variâncias populacionais.
+
+\itemguia{b}{Teste Z para duas médias}
+$H_0:\mu_C\leq\mu_H$ e $H_1:\mu_C>\mu_H$. Com desvios populacionais de R\$~32 e R\$~30, \texttt{BSDA::z.test} forneceu $Z_{\mathrm{obs}}=2{,}7104$, $Z_{\mathrm{crit}}=1{,}6449$ e valor-p de 0,00336. Rejeita-se $H_0$. Há evidência de gasto médio maior no Centro. O limite inferior unilateral de 95\% para a diferença foi R\$~10,72.
+
+\itemguia{c}{Teste F para igualdade das variâncias}
+$H_0:\sigma_C^2=\sigma_H^2$ e $H_1:\sigma_C^2\neq\sigma_H^2$. Com 19 e 17 graus de liberdade, $F_{\mathrm{obs}}=0{,}9121$, limites críticos 0,3896 e 2,6331 e valor-p de 0,8405. Não se rejeita $H_0$. A amostra não fornece evidência de variâncias diferentes entre os gastos das lojas.
+
+\itemguia{d}{Teste t com variância combinada}
+$H_0:\mu_C\leq\mu_H$ e $H_1:\mu_C>\mu_H$. Com 36 graus de liberdade, $t_{\mathrm{obs}}=2{,}7531$, $t_{\mathrm{crit}}=1{,}6883$ e valor-p de 0,004596. Rejeita-se $H_0$. O gasto médio no Centro é maior segundo o teste. O limite inferior unilateral de 95\% para a diferença foi R\$~10,55.
+
+\itemguia{e}{Comparação dos testes de médias}
+Os dois testes sustentam a mesma conclusão. O teste Z usa os desvios históricos. O teste t estima a variância comum a partir das amostras e tem valor crítico e valor-p maiores neste estudo.
+
+\clearpage
+\etapa{2}{Tempo de espera na fila do caixa}
+\itemguia{a}{Medidas descritivas}
+\begin{center}
+\begin{tabular}{lrrrrrr}
+\hline
+Loja & $n$ & Mínimo & Mediana & Média & Máximo & Desvio padrão\\
+\hline
+Centro & 15 & 4,40 & 7,60 & 7,46 & 9,20 & 1,26\\
+Heliópolis & 16 & 3,90 & 9,75 & 9,33 & 14,10 & 3,14\\
+\hline
+\end{tabular}
+\end{center}
+Os tempos estão em minutos. Heliópolis apresentou maior dispersão, com amplitude interquartil de 5,98 min, ante 1,55 min no Centro. O boxplot indica um valor discrepante inferior de 4,40 min no Centro.
+
+\grafico{0.64\linewidth}{etapa2_boxplot.png}{Figura 1. Distribuição dos tempos de espera nas duas lojas.}
+
+\itemguia{b}{Teste F para igualdade das variâncias}
+$H_0:\sigma_C^2=\sigma_H^2$ e $H_1:\sigma_C^2\neq\sigma_H^2$, para as variâncias populacionais dos tempos. Com 14 e 15 graus de liberdade, $F_{\mathrm{obs}}=0{,}1595$, limites críticos 0,3391 e 2,8915 e valor-p de 0,001378. Rejeita-se $H_0$. Há evidência de variâncias diferentes entre as lojas.
+
+\itemguia{c}{Teste t de Welch}
+$H_0:\mu_C=\mu_H$ e $H_1:\mu_C\neq\mu_H$, para os tempos médios populacionais. O R forneceu $t_{\mathrm{obs}}=-2{,}2004$, limites críticos $\pm2{,}0865$ e valor-p de 0,03974. Rejeita-se $H_0$. Os tempos médios diferem, com espera média estimada de 9,33 min em Heliópolis e 7,46 min no Centro.
+
+\itemguia{d}{Graus de liberdade de Welch-Satterthwaite}
+Com $v_C=s_C^2/n_C$ e $v_H=s_H^2/n_H$, a aproximação é
+$\nu=(v_C+v_H)^2/[v_C^2/(n_C-1)+v_H^2/(n_H-1)]$. Como depende das variâncias amostrais, o resultado pode ser fracionário. Neste caso, $\nu=19{,}91913$ dá valor crítico 2,0865. Truncar para 19 eleva o valor crítico para 2,0930 e mantém a decisão.
+
+\clearpage
+\etapa{3}{Preços da cesta básica}
+\itemguia{a}{Fonte do pareamento}
+Cada par corresponde ao mesmo produto, com a mesma unidade ou embalagem, cotado na mesma data nas lojas Centro e Heliópolis. A análise usa a diferença dentro de cada par para controlar a variação de preço entre produtos.
+
+\itemguia{b}{Diferenças de preço}
+Na ordem do arquivo de dados, as diferenças Centro menos Heliópolis, em reais, foram:
+\begin{center}
+\begin{tabular}{rrrrrr}
+\hline
+0,41 & 0,20 & 0,19 & 0,41 & $-0{,}20$ & 0,30\\
+0,20 & 0,10 & 0,20 & 0,10 & $-0{,}10$ & 0,51\\
+\hline
+\end{tabular}
+\end{center}
+Nos 12 pares, a média das diferenças foi R\$~0,1933 e o desvio padrão foi R\$~0,2054. Em 10 produtos, o preço observado foi maior no Centro.
+
+\itemguia{c}{Teste t pareado}
+$H_0:\mu_D=0$ e $H_1:\mu_D\neq0$, onde $\mu_D$ é a diferença média populacional Centro menos Heliópolis. Com 11 graus de liberdade, $t_{\mathrm{obs}}=3{,}2613$, limites críticos $\pm2{,}2010$ e valor-p de 0,007581. Rejeita-se $H_0$. Há evidência de diferença entre os preços médios, com o Centro cerca de R\$~0,19 mais caro por item. O intervalo de confiança de 95\% para a diferença vai de R\$~0,06 a R\$~0,32.
+
+\etapa{4}{Teste A/B do programa de fidelidade}
+\itemguia{a}{Taxas de adesão e aproximação normal}
+\begin{center}
+\begin{tabular}{lrrrr}
+\hline
+Abordagem & Clientes & Adesões & Não adesões & Taxa\\
+\hline
+A - Convite verbal & 400 & 92 & 308 & 23\%\\
+B - Folheto & 400 & 68 & 332 & 17\%\\
+\hline
+\end{tabular}
+\end{center}
+O convite verbal teve vantagem amostral de 6 pontos percentuais. Em cada grupo, $n\hat p$ e $n(1-\hat p)$ correspondem às contagens de adesões e de não adesões, todas acima de 5.
+
+\itemguia{b}{Teste Z unilateral de duas proporções}
+$H_0:p_A\leq p_B$ e $H_1:p_A>p_B$, onde $p_A$ e $p_B$ são as proporções populacionais de adesão. O teste \texttt{prop.test}, sem correção de continuidade, retornou $X^2=4{,}5$ e valor-p de 0,01695. Como a diferença amostral é positiva, $Z_{\mathrm{obs}}=\sqrt{4{,}5}=2{,}1213$, acima de $Z_{\mathrm{crit}}=1{,}6449$. Rejeita-se $H_0$. Há evidência de que o convite verbal aumenta a taxa de adesão em relação ao folheto.
+
+\clearpage
+\etapa{5}{Preço promocional e vendas de frango}
+A amostra contém 12 semanas na loja Centro, com preços promocionais entre R\$~9,90 e R\$~13,90 por kg.
+
+\itemguia{a}{Diagrama de dispersão}
+\grafico{0.65\linewidth}{etapa5_dispersao.png}{Figura 2. Preço promocional e quantidade semanal vendida.}
+Os pontos seguem uma tendência aproximadamente linear e descendente.
+
+\itemguia{b}{Correlação de Pearson}
+O coeficiente $r=-0{,}9857$ indica associação linear negativa muito forte entre o preço e as vendas semanais observadas.
+
+\itemguia{c}{Regressão linear simples}
+O modelo ajustado no R foi $\hat y=689{,}6124-28{,}4410x$, com $x$ em R\$/kg e $\hat y$ em kg por semana. Na faixa observada, um aumento de R\$~1,00/kg está associado a uma redução estimada de 28,44 kg nas vendas semanais. O intercepto representa o valor ajustado a preço zero, fora da faixa estudada.
+
+\itemguia{d}{Coeficiente de determinação e ANOVA}
+O ajuste linear com o preço explica 97,15\% da variação observada nas vendas semanais ($R^2=0{,}9715$).
+\begin{center}
+\begin{tabular}{lrrrrr}
+\hline
+Fonte & GL & Soma quadrática & Quadrado médio & $F$ & Valor-p\\
+\hline
+Regressão & 1 & 13.887,9791 & 13.887,9791 & 341,2804 & $4{,}6564\times10^{-9}$\\
+Resíduos & 10 & 406,9375 & 40,6938 & &\\
+Total & 11 & 14.294,9167 & & &\\
+\hline
+\end{tabular}
+\end{center}
+A soma total é $\mathrm{SQT}=\mathrm{SQR}+\mathrm{SQE}$. O quadrado médio dos resíduos estima a variância residual em $40{,}6938\ \mathrm{kg}^2$. No teste $H_0:a=0$ contra $H_1:a\neq0$, $F_{\mathrm{obs}}=341{,}2804$ supera $F_{\mathrm{crit}}=4{,}9646$ (1 e 10 graus de liberdade), com valor-p de $4{,}6564\times10^{-9}$. Rejeita-se $H_0$. Há evidência de associação linear entre preço e vendas.
+
+\clearpage
+\section*{Etapa 5 - Testes, estimativa e diagnóstico}
+\itemguia{e}{Testes t dos coeficientes}
+Os testes são bilaterais, com 10 graus de liberdade e limites críticos de $\pm2{,}2281$.
+\begin{center}
+\begin{tabular}{lcccc}
+\hline
+Coeficiente & $H_0$ & $H_1$ & $t_{\mathrm{obs}}$ & Valor-p\\
+\hline
+Inclinação $a$ & $a=0$ & $a\neq0$ & $-18{,}4738$ & $4{,}6564\times10^{-9}$\\
+Intercepto $b$ & $b=0$ & $b\neq0$ & $37{,}1184$ & $4{,}7953\times10^{-12}$\\
+\hline
+\end{tabular}
+\end{center}
+Rejeita-se $H_0$ nos dois testes. A inclinação negativa indica uma associação entre preços maiores e vendas semanais menores na loja Centro. O intercepto difere de zero, mas se refere ao preço zero, fora da faixa observada.
+
+\itemguia{f}{Estimativa a R\$ 12,00/kg}
+A função \texttt{predict()} estima uma venda média de \textbf{348,32 kg por semana}. O preço consultado pertence à faixa observada.
+
+\itemguia{g}{Resíduos e homocedasticidade}
+\grafico{0.78\linewidth}{etapa5_residuos.png}{Figura 3. Resíduos em função da quantidade semanal ajustada.}
+Os resíduos aparecem dos dois lados da linha zero. Os maiores desvios ficam próximos do meio da faixa ajustada, sem abertura ou fechamento progressivo em funil. A inspeção dos 12 pontos não mostra um padrão claro de variância desigual.
+
+\itemguia{h}{Extrapolação a R\$ 20,00/kg}
+R\$~20,00/kg está acima do máximo observado de R\$~13,90/kg. Para prever nesse ponto, seria necessário supor que a tendência linear permanece válida além da faixa da amostra. Os dados disponíveis não sustentam essa estimativa.
+
+\end{document}
