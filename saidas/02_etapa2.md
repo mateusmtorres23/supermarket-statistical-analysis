@@ -117,7 +117,7 @@ mean of x mean of y
 
 ### Por que $\nu$ não é um número inteiro?
 
-No teste $t$ de Student clássico (variâncias iguais), os graus de liberdade resultam de uma soma inteira ($gl = n_1 + n_2 - 2$). No **teste** $t$ de Welch (variâncias desiguais), a distribuição da estatística de teste é aproximada pela **fórmula de Welch–Satterthwaite**, que pondera os graus de liberdade pelos erros-padrão amostrais ($s_1^2/n_1$ e $s_2^2/n_2$):
+No teste $t$ de Student clássico (variâncias iguais), os graus de liberdade resultam de uma soma inteira ($gl = n_1 + n_2 - 2$). No **teste** $t$ de Welch (variâncias desiguais), a distribuição da estatística de teste é aproximada pela **fórmula de Welch-Satterthwaite**, que pondera os graus de liberdade pelos erros-padrão amostrais ($s_1^2/n_1$ e $s_2^2/n_2$):
 
 $$\nu = \frac{\left(\frac{s_1^2}{n_1} + \frac{s_2^2}{n_2}\right)^2}{\frac{(s_1^2 / n_1)^2}{n_1 - 1} + \frac{(s_2^2 / n_2)^2}{n_2 - 1}} \approx 19{,}9191$$
 
@@ -130,4 +130,4 @@ Como a expressão combina variâncias amostrais contínuas em uma razão algébr
 | $\nu$ exato (R / Welch) | $19{,}9191$ | $\pm 2{,}0865$ | Rejeita $H_0$ |
 | Parte inteira ($\lfloor \nu \rfloor$, tabela) | $19$ | $\pm 2{,}0930$ | Rejeita $H_0$ |
 
-Truncar $\nu$ para a parte inteira ($19$) **aumenta levemente** o valor crítico (de $2{,}0865$ para $2{,}0930$), pois menos graus de liberdade deixam as caudas da distribuição $t$ ligeiramente mais pesadas — o que torna o critério de tabela mais conservador. Ainda assim, como $|t_{obs}| = 2{,}2004$ supera ambos os limites críticos, **a decisão do Item (c) não muda**: continua-se rejeitando $H_0$ ao nível de 5%.
+Truncar $\nu$ para a parte inteira ($19$) **aumenta levemente** o valor crítico (de $2{,}0865$ para $2{,}0930$), pois menos graus de liberdade deixam as caudas da distribuição $t$ ligeiramente mais pesadas - o que torna o critério de tabela mais conservador. Ainda assim, como $|t_{obs}| = 2{,}2004$ supera ambos os limites críticos, **a decisão do Item (c) não muda**: continua-se rejeitando $H_0$ ao nível de 5%.

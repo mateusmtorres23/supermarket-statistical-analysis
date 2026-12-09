@@ -11,7 +11,7 @@ boxplot(
   names = c("Centro", "Heliópolis"),
   main = "Tempo de espera na fila do caixa",
   ylab = "Tempo (minutos)",
-  col = c("purple", "lightgray") 
+  col = c("purple", "lightgray")
 )
 dev.off()
 # ===============================================================
@@ -28,7 +28,6 @@ f_inf <- qf(0.025, df1 = 14, df2 = 15)
 f_sup <- qf(0.975, df1 = 14, df2 = 15)
 f_inf; f_sup
 
-dev.off()
 # ===============================================================
 # Item (c)
 teste_t_tempo <- t.test(

@@ -5,7 +5,7 @@ source("dados_estudo_caso.R")
 
 # ===============================================================
 # Item (b) — Diferenças pareadas (Centro - Heliópolis), média e desvio padrão
-d <- preco_centro - preco_heliopolis
+d <- cesta_centro - cesta_heliopolis
 d
 
 n_pares <- length(d)
@@ -18,8 +18,8 @@ summary(d)
 # ===============================================================
 # Item (c) — Teste t pareado bilateral (alpha = 0,05)
 teste_t_precos <- t.test(
-  x = preco_centro,
-  y = preco_heliopolis,
+  x = cesta_centro,
+  y = cesta_heliopolis,
   paired = TRUE,
   alternative = "two.sided",
   conf.level = 0.95
