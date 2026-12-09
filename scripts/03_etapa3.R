@@ -14,3 +14,18 @@ s_d <- sd(d)
 
 n_pares; d_barra; s_d
 summary(d)
+
+# ===============================================================
+# Item (c) — Teste t pareado bilateral (alpha = 0,05)
+teste_t_precos <- t.test(
+  x = preco_centro,
+  y = preco_heliopolis,
+  paired = TRUE,
+  alternative = "two.sided",
+  conf.level = 0.95
+)
+teste_t_precos
+
+# Valor crítico bilateral para gl = n - 1 = 11
+t_critico_precos <- qt(0.975, df = n_pares - 1)
+t_critico_precos

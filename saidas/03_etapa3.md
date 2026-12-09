@@ -142,3 +142,35 @@ Em 10 dos 12 produtos cotados, o preço na loja **Centro** foi superior ao de **
 - **Desvio padrão das diferenças (**$s_D$): $\text{R\$ } 0{,}2054$ (aprox. $\text{R\$ } 0{,}21$)
 
 Em 10 dos 12 produtos cotados, o preço na loja **Centro** foi superior ao de **Heliópolis** (com destaque para o charque, $+0{,}51$, e para arroz e café, $+0{,}41$); apenas o óleo de soja ($-0{,}20$) e o sal ($-0{,}10$) saíram mais baratos no Centro. Na média amostral, os itens da cesta custaram cerca de **R\$ 0,19 a mais** no Centro.
+
+------------------------------------------------------------------------
+
+## Item (c): Teste t Pareado para Diferença entre Preços Médios
+
+### Saída do Console R
+
+``` text
+> teste_t_precos
+
+    Paired t-test
+
+data:  preco_centro and preco_heliopolis
+t = 3.2613, df = 11, p-value = 0.007581
+alternative hypothesis: true mean difference is not equal to 0
+95 percent confidence interval:
+ 0.06285852 0.32380814
+sample estimates:
+mean difference 
+      0.1933333 
+
+> t_critico_precos
+[1] 2.200985
+```
+
+### Elementos do Teste ($\alpha = 0{,}05$, $gl = 11$, amostras pareadas)
+
+- **Hipóteses:** $H_0: \mu_D = 0$ contra $H_1: \mu_D \neq 0$ (teste bilateral), onde $\mu_D = \mu_{\text{Centro}} - \mu_{\text{Heliópolis}}$ representa a diferença média populacional dos preços da cesta básica entre as duas lojas.
+- **Estatística observada:** $t_{obs} = \dfrac{\bar{d}}{s_D / \sqrt{n}} = \dfrac{0{,}1933}{0{,}2054 / \sqrt{12}} = 3{,}2613$
+- **Valores críticos:** $t_{crit} = \pm 2{,}2010$ (`qt(0.975, df = 11)`)
+- **Valor-p:** $0{,}007581$ (IC 95% para $\mu_D$: $[\text{R\$ } 0{,}0629;\ \text{R\$ } 0{,}3238]$)
+- **Conclusão:** Como $t_{obs} = 3{,}2613$ está fora da região de não rejeição $[-2{,}2010;\ 2{,}2010]$ ($|t_{obs}| > 2{,}2010$) e $\text{valor-p} = 0{,}007581 < \alpha = 0{,}05$, **rejeita-se** $H_0$ ao nível de significância de 5%. Há evidência estatística suficiente de que existe diferença entre os preços médios praticados nas duas lojas, sendo a loja **Centro** significativamente mais cara do que **Heliópolis** — com diferença média estimada em $\text{R\$ } 0{,}19$ por item (e intervalo de 95% de confiança inteiramente positivo, entre $\text{R\$ } 0{,}06$ e $\text{R\$ } 0{,}32$).
